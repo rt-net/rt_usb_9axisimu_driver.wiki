@@ -5,7 +5,7 @@ rt_usb_9axisimu_driverは株式会社アールティが販売しているUSB出�
 - Source: git https://github.com/rt-net/rt_usb_9axisimu_driver.git (branch: master)  
 
 ## 1. 概要 
-このパッケージは、[USB出力9軸IMUセンサモジュール](http://www.rt-shop.jp/index.php?main_page=product_info&cPath=1348_1&products_id=3090&language=ja)をROSから使用するためのドライバを提供するものです。  
+このパッケージは、[USB出力9軸IMUセンサモジュール](http://products.rt-net.jp/iot/usb9axisimu/)をROSから使用するためのドライバを提供するものです。  
 
 ### 1.1 座標軸について
 USB出力9軸IMUセンサモジュールは、センサとしてInvenSense社のMPU9150を使用しております。このセンサの磁気センサの座標系はNED座標系(x-north, y-east, z-down)ですが、モジュール内のマイコン(LPC1343)においてENU座標系(x-east, y-north, z-up)に変換され、ジャイロセンサおよび加速度センサの座標系と揃えられております。これはROSで使われる座標系のルールにも適合しています。詳しくは、[REP-0103](http://www.ros.org/reps/rep-0103.html#axis-orientation)をご覧ください。
