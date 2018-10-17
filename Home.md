@@ -1,20 +1,21 @@
 # rt_usb_9axisimu_driver
 ------
-rt_usb_9axisimu_driverは株式会社アールティが販売しているUSB出力9軸IMUセンサモジュール用のROSパッケージです。現在、ROS indigoに対応しております。株式会社アールティによって開発、メンテナンスがなされています。  
+rt_usb_9axisimu_driverは株式会社アールティが販売しているUSB出力9軸IMUセンサモジュール用のROSパッケージです。
+現在、ROS Kineticに対応しております。株式会社アールティによって開発、メンテナンスがなされています。  
 - License: BSD  
 - Source: git https://github.com/rt-net/rt_usb_9axisimu_driver.git (branch: master)  
 
 ## 1. 概要 
-このパッケージは、[USB出力9軸IMUセンサモジュール](http://products.rt-net.jp/iot/usb9axisimu/)をROSから使用するためのドライバを提供するものです。  
+このパッケージは、[USB出力9軸IMUセンサモジュール](https://www.rt-net.jp/products/9axisimu2/)をROSから使用するためのドライバを提供するものです。  
 
 ### 1.1 座標軸について
-USB出力9軸IMUセンサモジュールは、センサとしてInvenSense社のMPU9150を使用しております。このセンサの磁気センサの座標系はNED座標系(x-north, y-east, z-down)ですが、モジュール内のマイコン(LPC1343)においてENU座標系(x-east, y-north, z-up)に変換され、ジャイロセンサおよび加速度センサの座標系と揃えられております。これはROSで使われる座標系のルールにも適合しています。詳しくは、[REP-0103](http://www.ros.org/reps/rep-0103.html#axis-orientation)をご覧ください。
+USB出力9軸IMUセンサモジュールは、センサとしてInvenSense社のMPU9250を使用しております。このセンサの磁気センサの座標系はNED座標系(x-north, y-east, z-down)ですが、モジュール内のマイコン(LPC1343)においてENU座標系(x-east, y-north, z-up)に変換され、ジャイロセンサおよび加速度センサの座標系と揃えられております。これはROSで使われる座標系のルールにも適合しています。詳しくは、[REP-0103](http://www.ros.org/reps/rep-0103.html#axis-orientation)をご覧ください。
 
 ### 1.2 ファームウェア開発について
 USB出力9軸IMUセンサモジュールはオープンハード・オープンソースのため、モジュール内のマイコンのファームウェアの変更が可能です。このROSパッケージはデフォルトのファームウェアにのみ対応しております。ファームウェアを変更された場合、正常な動作ができなくなる恐れがございますので、ご了承ください。
 
 ### 1.3 ver2.0でのご利用について
-2016年9月現在、販売されているUSB出力9軸IMUセンサモジュールはver2.0となります。このバージョンのデフォルトのファームウェアには、ASCII出力とBinary出力の２つのデータ出力形式があります。センサ出荷時点ではASCII出力に設定されていますが、本パッケージは現在ASCII出力に対応しておりません。データ出力形式をBinary出力に切り替えた上でご利用ください。出力形式の切り替え方法は、以下のリポジトリにあるマニュアルをご参照ください。  
+2018年10月現在、販売されているUSB出力9軸IMUセンサモジュールはver2.0となります。このバージョンのデフォルトのファームウェアには、ASCII出力とBinary出力の２つのデータ出力形式があります。センサ出荷時点ではASCII出力に設定されていますが、本パッケージは現在ASCII出力に対応しておりません。データ出力形式をBinary出力に切り替えた上でご利用ください。出力形式の切り替え方法は、以下のリポジトリにあるマニュアルをご参照ください。  
 https://github.com/rt-net/RT-USB-9AXIS-00
 
 ## 2. インストール
@@ -36,6 +37,9 @@ $ source ~/catkin_ws/devel/setup.bash
 と入力してください。その後、
 
 ```sh
+$ roscore
+
+# 別の端末で
 $ rosrun rt_usb_9axisimu_driver rt_usb_9axisimu_driver
 ```
 
@@ -46,6 +50,14 @@ $ roslaunch rt_usb_9axisimu_driver rt_usb_9axisimu_driver.launch
 ```
 
 と入力することにより、ドライバを起動できます。
+
+### [ERROR] Start() returns false, please check your devices. が発生する場合。
+
+ポートの権限を変更してください。
+
+```sh
+$ sudo chmod 666 /dev/ttyACM0
+```
 
 ## 4. ノード
 ### 4.1 rt_usb_9axisimu_driver
