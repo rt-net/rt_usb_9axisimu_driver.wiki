@@ -63,11 +63,11 @@ $ sudo chmod 666 /dev/ttyACM0
 ### 4.1 rt_usb_9axisimu_driver
 rt_usb_9axisimu_driverはUSB出力9軸IMUセンサモジュールの出力を受信し、角速度と並進加速度・磁束密度をパブリッシュします。
 #### 4.1.1 パブリッシュされるトピック
-/imu/data_raw(sensor_msgs/Imu)  
+/imu/data_raw([sensor_msgs/Imu](http://docs.ros.org/api/sensor_msgs/html/msg/Imu.html))  
   並進加速度と角速度の生データ  
-/imu/mag(sensor_msgs/MagneticField)  
+/imu/mag([sensor_msgs/MagneticField](http://docs.ros.org/api/sensor_msgs/html/msg/MagneticField.html))  
   磁束密度の生データ  
-/imu/temperature(sensor_msgs/Float64)  
+/imu/temperature([std_msgs/Float64](http://docs.ros.org/api/std_msgs/html/msg/Float64.html))  
   センサの温度データ
 #### 4.1.2 パラメータ
 ~port (string, default: /dev/ttyACM0)  
