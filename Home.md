@@ -1,9 +1,12 @@
 # rt_usb_9axisimu_driver
 ------
-rt_usb_9axisimu_driverは株式会社アールティが販売しているUSB出力9軸IMUセンサモジュール用のROSパッケージです。
-現在、ROS Kineticに対応しております。株式会社アールティによって開発、メンテナンスがなされています。  
-- License: BSD  
-- Source: git https://github.com/rt-net/rt_usb_9axisimu_driver.git (branch: master)  
+rt_usb_9axisimu_driverは株式会社アールティが販売しているUSB出力9軸IMUセンサモジュール用のROSパッケージです。  
+株式会社アールティによって開発、メンテナンスがなされています。  
+- License: [The 3-Clause BSD License](https://github.com/rt-net/rt_usb_9axisimu_driver/blob/master/LICENSE)
+- Source: https://github.com/rt-net/rt_usb_9axisimu_driver.git (branch: master)
+
+現在、以下のROSのディストリビューションに対応しております。
+- Kinetic
 
 ## 1. 概要 
 このパッケージは、[USB出力9軸IMUセンサモジュール](https://www.rt-net.jp/products/9axisimu2/)をROSから使用するためのドライバを提供するものです。  
@@ -62,19 +65,27 @@ $ sudo chmod 666 /dev/ttyACM0
 ## 4. ノード
 ### 4.1 rt_usb_9axisimu_driver
 rt_usb_9axisimu_driverはUSB出力9軸IMUセンサモジュールの出力を受信し、角速度と並進加速度・磁束密度をパブリッシュします。
+
 #### 4.1.1 パブリッシュされるトピック
+
 /imu/data_raw([sensor_msgs/Imu](http://docs.ros.org/api/sensor_msgs/html/msg/Imu.html))  
-  並進加速度と角速度の生データ  
+  並進加速度と角速度の生データ
+
 /imu/mag([sensor_msgs/MagneticField](http://docs.ros.org/api/sensor_msgs/html/msg/MagneticField.html))  
-  磁束密度の生データ  
+  磁束密度の生データ
+
 /imu/temperature([std_msgs/Float64](http://docs.ros.org/api/std_msgs/html/msg/Float64.html))  
   センサの温度データ
+
 #### 4.1.2 パラメータ
 ~port (string, default: /dev/ttyACM0)  
-  モジュールが接続されているポート名  
+  モジュールが接続されているポート名
+
 ~linear_acceleration_stddev (double, default: 0.023145)  
-  並進加速度の共分散行列の対角成分の平方根(m/s^2)  
+  並進加速度の共分散行列の対角成分の平方根(m/s^2)
+
 ~angular_velocity_stddev (double, default: 0.0010621)  
-  角速度の共分散行列の対角成分の平方根(rad/s)  
+  角速度の共分散行列の対角成分の平方根(rad/s)
+
 ~magnetic_field_stddev (double, default: 0.00000080786)  
-  磁束密度の共分散行列の対角成分の平方根(T)  
+  磁束密度の共分散行列の対角成分の平方根(T)
