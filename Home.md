@@ -7,6 +7,7 @@ rt_usb_9axisimu_driverは株式会社アールティが販売しているUSB出�
 
 現在、以下のROSのディストリビューションに対応しております。
 - Kinetic
+- Melodic
 
 ## 1. 概要 
 このパッケージは、[USB出力9軸IMUセンサモジュール](https://www.rt-net.jp/products/9axisimu2/)をROSから使用するためのドライバを提供するものです。  
